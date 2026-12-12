@@ -20,14 +20,14 @@
       
       
       <link rel="icon" href="static/logo304.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
             
 
     
 
     
       
-        <title>Welcome - RAS 304 Data Sheet Template</title>
+        <title>Home - RAS 304 Data Sheet Template</title>
       
     
     
@@ -90,7 +90,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#introduction" class="md-skip">
+        <a href="#spider-leg-joint-1-servo-subsystem" class="md-skip">
           Skip to content
         </a>
       
@@ -125,7 +125,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Welcome
+              Home
             
           </span>
         </div>
@@ -415,6 +415,8 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
+        
+      
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
           
@@ -457,6 +459,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -465,18 +469,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#introduction" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Introduction
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Introduction">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#project-summary" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -486,8 +478,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#my-contribution" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -497,9 +489,26 @@
   </a>
   
 </li>
-        
-      </ul>
-    </nav>
+      
+        <li class="md-nav__item">
+  <a href="#subsystem-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Subsystem Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#project-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project Pages
+      
+    </span>
+  </a>
   
 </li>
       
@@ -717,6 +726,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -725,18 +736,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#introduction" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Introduction
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Introduction">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#project-summary" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -746,8 +745,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#my-contribution" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -757,9 +756,26 @@
   </a>
   
 </li>
-        
-      </ul>
-    </nav>
+      
+        <li class="md-nav__item">
+  <a href="#subsystem-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Subsystem Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#project-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project Pages
+      
+    </span>
+  </a>
   
 </li>
       
@@ -796,32 +812,61 @@
   
 
 
-  <h1>Welcome</h1>
-
-<center>
-<font size="6">Akshan Bhelkar Project Datasheet</font><br>
-as part of<br>
-<font size="8"> Project : Alpha {Spider Leg}</font><br>
-for<br>
-<font size="5"> Team 102 </font><br>
-
-**Submission: October 2026**
-</center>
-
-<h2 id="introduction">Introduction</h2>
+<h1 id="spider-leg-joint-1-servo-subsystem">Spider Leg Joint 1 Servo Subsystem</h1>
+<p><strong>Individual Project Datasheet · RAS 304 · Team 102 · Fall 2026</strong></p>
+<h2 id="project-summary">Project Summary</h2>
+<p>This subsystem controls the first rotational joint of our modular spider leg. A PIC18F57Q43 receives joint angle commands over UART and generates a 50 Hz PWM signal to position a Hitec HS-485HB servo. The subsystem also includes a 2.42-inch I²C OLED for local display, a push button for manual testing, and an LED for visual indication.</p>
+<p>The PIC and display use the main 5 V supply. A separate 5 V rail powers the servo to help isolate its higher current demand from the controller and display.</p>
+<h2 id="my-contribution">My Contribution</h2>
+<p>I designed the whole leg and integrated the servo subsystem, including its component selection, block diagram, schematic, PCB, bill of materials, and power budget. I also configured and programmed the PIC to receive UART angle commands, control the servo through PWM, and respond to the manual test button.</p>
+<h2 id="subsystem-overview">Subsystem Overview</h2>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Component or PIC connection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Controller</td>
+<td>PIC18F57Q43</td>
+</tr>
+<tr>
+<td>Servo control</td>
+<td>Hitec HS-485HB; PWM output on RC2</td>
+</tr>
+<tr>
+<td>UART angle input</td>
+<td>UART1 RX on RF0</td>
+</tr>
+<tr>
+<td>OLED communication</td>
+<td>I²C: RB1 SCL and RB2 SDA</td>
+</tr>
+<tr>
+<td>Manual test button</td>
+<td>SW1 on RF7</td>
+</tr>
+<tr>
+<td>Status LED</td>
+<td>D1 on RF4</td>
+</tr>
+<tr>
+<td>Power</td>
+<td>External 9 V input and separate 5 V logic and servo rails</td>
+</tr>
+</tbody>
+</table>
+<h2 id="project-pages">Project Pages</h2>
 <ul>
-<li>Hi Akshan this side, here you will get an idea of the purpose of this datasheet.</li>
+<li><a href="01-Block-Diagram/Block-Diagram/">Block Diagram</a></li>
+<li><a href="02-Component-Selection/Component-Selection/">Component Selection</a></li>
+<li><a href="03-BOM/BOM/">Bill of Materials</a></li>
+<li><a href="04-Schematic/schematic/">Schematic</a></li>
+<li><a href="05-PCB-Design/PCB-Design/">PCB Design</a></li>
+<li><a href="05-Power-Budget/Power-Budget/">Power Budget</a></li>
 </ul>
-<h3 id="project-summary">Project Summary</h3>
-<ul>
-<li>Making subsystem of a spider leg.</li>
-</ul>
-<h3 id="my-contribution">My Contribution</h3>
-<ul>
-<li>Display status position of servo leg and control it.</li>
-</ul>
-<p>To review the details listed of the material used to construct the subsection, you can review it in the <a href="https://akshan2.github.io/abhelkar_RAS304_F26/03-BOM/BOM/">"BOM"</a> section of the datasheet.</p>
-<p>For all the sections</p>
 
 
 
