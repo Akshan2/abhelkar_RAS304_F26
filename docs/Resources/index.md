@@ -10,7 +10,7 @@ Download the firmware and mechanical design files for my **Joint 1 Servo Subsyst
 
 The MPLAB X project contains the firmware and MCC configuration for the PIC18F57Q43. The firmware receives joint-angle commands over UART, controls the Hitec HS-485HB servo through PWM, and uses SW1 and the blue LED for the manual 90° test.
 
-[Download the MPLAB X project](SpiderLeg_Akshan.zip)
+[Download the MPLAB X project](SpiderLeg_Akshan.X.zip)
 
 Extract the ZIP and open the `SpiderLeg_Akshan.X` project folder in MPLAB X.
 
