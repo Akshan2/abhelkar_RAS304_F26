@@ -93,35 +93,51 @@ This page covers the components for **Driver PIC 1**: the joint-1 servo and the 
 
 ---
 
-**Pin Table (Potential Pin Connection Plan, Driver PIC 1)**
+## Final PIC Pin Connection Plan
 
-| PIC pin | Function | Connects to |
-| -------- | -------- | ----------- |
-| RC2 | 7 | Servo PWM output | R1 (220 Ω) → J2 pin 1, HS-485HB signal |
-| RB2 | 9 | I2C SDA | J3 pin 4, OLED SDA |
-| RB1 | 10 | I2C SCL | J3 pin 3, OLED SCL |
-| RC4 | 11 | Spare GPIO | J5 pin 3 |
-| RC5 | 12 | Spare GPIO | J5 pin 2 |
-| RF0 | 25 | UART TX | J4 pin 2 |
-| RF1 | 26 | UART RX | J4 pin 1 |
-| RF4 | 34 | Debug LED output | 330 Ω → LED-D1 → Earth |
-| RF7 | 37 | Debug push-button input | SW1 with 10 kΩ pull up and 1 µF capacitor|
-| VTG | 51 | Board power input | Main regulated +5 V rail |
+| PIC pin | MCC function | Connection and use |
+|---|---|---|
+| RC2 | PWM1OUT1 | Servo PWM signal through R1 to J2 pin 1 |
+| RB1 | I2C1 SCL1 | OLED clock; J3 pin 3 |
+| RB2 | I2C1 SDA1 | OLED data; J3 pin 4 |
+| RF0 | UART1 RX | Receives angle commands from the main controller; J4 pin 2 |
+| RF1 | UART1 TX | J4 pin 1; configured, but not used by the current servo-control firmware |
+| RF4 | GPIO output | D1 blue status LED through its resistor |
+| RF7 | GPIO input | SW1 manual test button |
+| RA0 | ANA0 | 10 kΩ potentiometer wiper; present on the PCB but not read by the current firmware |
+| RC5 | Spare GPIO | J5 pin 2 |
+| RC4 | Spare GPIO | J5 pin 3 |
 
-**Peripheral Connector Wiring**
+The potentiometer's outer terminals connect to +5 V and ground, and its center wiper connects to RA0/ANA0. The current servo-control firmware does not read this analog input.
+
+## MCC Peripheral Configuration
+
+| MCC peripheral | Configuration |
+|---|---|
+| UART1 | RF0 is RX and RF1 is TX. The main controller's TX connects to RF0. |
+| PWM1 16-bit | PWM1OUT1 is assigned to RC2; configured for a 50 Hz servo signal. |
+| I2C1 Host | I2C1 selected as the host dependency; 100 kHz bus; RB1 is SCL1 and RB2 is SDA1. |
+| ADC | ANA0 on RA0 is available for the potentiometer; the current servo-control firmware does not read it. |
+| GPIO | RF7 is the SW1 input; RF4 is the D1 output. |
+
+In the current code, pressing SW1 commands 90° while the button is held and briefly flashes D1 when the press is detected. UART angle commands are received on RF0 when the button is not being held.
+
+## Peripheral Connector Wiring
 
 | Connector | Pin | Connection |
 |---|---:|---|
-| J2 Servo | 1 | Servo PWM signal from RC2 through R1 |
+| J2 Servo | 1 | Servo PWM from RC2 through R1 |
 | J2 Servo | 2 | +5V_SERVO from JP1 |
-| J2 Servo | 3 | Earth |
-| J3 OLED | 1 | Earth |
+| J2 Servo | 3 | Ground |
+| J3 OLED | 1 | Ground |
 | J3 OLED | 2 | Main +5 V |
-| J3 OLED | 3 | I2C SCL from RB1 |
-| J3 OLED | 4 | I2C SDA from RB2 |
-| J5 Expansion | 1 | Earth |
+| J3 OLED | 3 | I²C SCL from RB1 |
+| J3 OLED | 4 | I²C SDA from RB2 |
+| J4 UART | 1 | RF1 UART1 TX |
+| J4 UART | 2 | RF0 UART1 RX |
+| J5 Expansion | 1 | Ground |
 | J5 Expansion | 2 | RC5 |
 | J5 Expansion | 3 | RC4 |
 | J5 Expansion | 4 | Main +5 V |
 
-The HS-485HB servo is powered by a separate LM7805 regulator. Jumper-1 allows the servo supply to be disconnected during testing. The OLED and PIC development board use the main regulated +5 V supply. All other pins have a common Earth connection.
+The HS-485HB servo is powered by a separate LM7805 regulator. Jumper 1 allows the servo supply to be disconnected during testing. The OLED and PIC development board use the main regulated +5 V supply. The logic and servo supplies share a common ground. The Curiosity Nano VTG connection receives the main regulated +5 V rail.
