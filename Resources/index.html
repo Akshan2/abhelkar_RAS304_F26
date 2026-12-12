@@ -91,6 +91,11 @@
     <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
       
+        
+        <a href="#resources" class="md-skip">
+          Skip to content
+        </a>
+      
     </div>
     <div data-md-component="announce">
       
@@ -620,6 +625,26 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
       
       <a href="./" class="md-nav__link md-nav__link--active">
         
@@ -637,6 +662,58 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#firmware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Firmware
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mechanical-cad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mechanical CAD
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related Documentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -686,6 +763,49 @@
   
   
   
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#firmware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Firmware
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mechanical-cad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mechanical CAD
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related Documentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
   
 </nav>
                   </div>
@@ -718,7 +838,24 @@
   
 
 
-  <h1>Resources</h1>
+<h1 id="resources">Resources</h1>
+<p>Download the firmware and mechanical design files for my <strong>Joint 1 Servo Subsystem</strong>, developed for Team 102’s Modular Spider Leg project in RAS 304.</p>
+<h2 id="firmware">Firmware</h2>
+<p>The MPLAB X project contains the firmware and MCC configuration for the PIC18F57Q43. The firmware receives joint-angle commands over UART, controls the Hitec HS-485HB servo through PWM, and uses SW1 and the blue LED for the manual 90° test.</p>
+<p><a href="SpiderLeg_Akshan.zip">Download the MPLAB X project</a></p>
+<p>Extract the ZIP and open the <code>SpiderLeg_Akshan.X</code> project folder in MPLAB X.</p>
+<h2 id="mechanical-cad">Mechanical CAD</h2>
+<p>The CAD archive contains the design files for the custom mechanical parts used in the servo subsystem.</p>
+<p><a href="SpiderLeg_Subsystem_CAD.zip">Download the subsystem CAD files</a></p>
+<h2 id="related-documentation">Related Documentation</h2>
+<ul>
+<li><a href="../01-Block-Diagram/Block-Diagram/">Block Diagram</a> — Subsystem architecture, signal flow, and power rails.</li>
+<li><a href="../02-Component-Selection/Component-Selection/">Component Selection</a> — Component choices and PIC pin assignments.</li>
+<li><a href="../03-BOM/BOM/">Bill of Materials</a> — Parts, quantities, sources, and costs.</li>
+<li><a href="../04-Schematic/schematic/">Schematic</a> — Circuit diagram and KiCad project files.</li>
+<li><a href="../05-PCB-Design/PCB-Design/">PCB Design</a> — Board layout and photos of the bare and assembled PCB.</li>
+<li><a href="../05-Power-Budget/Power-Budget/">Power Budget</a> — Estimated loads on the logic and servo rails and the available current from the 9 V supply.</li>
+</ul>
 
 
 
@@ -726,7 +863,8 @@
 
 
 
-
+  
+  
 
 
 
