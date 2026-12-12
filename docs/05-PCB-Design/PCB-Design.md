@@ -19,3 +19,24 @@ The back copper layer contains the Earth ground plane and other pins.
 
 ![PCB 3D view](pcb-5.png)
 
+## Fabricated PCB Photos
+
+### Bare PCB
+
+![Front of the bare PCB showing the silkscreen and component footprints](pcb-6.webp)
+
+*Front view before soldering.*
+
+![Back of the bare PCB showing the traces and through-hole pads](pcb-7.webp)
+
+*Back view before soldering.*
+
+### Assembled PCB
+
+![Front of the assembled PCB showing the PIC, fuses, and installed components](pcb-8.webp)
+
+*Front view after assembly.*
+
+![Back of the assembled PCB showing the solder joints and barrel jack](pcb-9.webp)
+
+*Back view after assembly.*
