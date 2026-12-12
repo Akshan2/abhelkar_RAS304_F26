@@ -40,3 +40,9 @@ The back copper layer contains the Earth ground plane and other pins.
 ![Back of the assembled PCB showing the solder joints and barrel jack](pcb-9.jpeg)
 
 *Back view after assembly.*
+
+## PCB Fabrication Files
+
+The ZIP archive contains the Gerber and drill files used to fabricate the Joint 1 Servo Subsystem PCB.
+
+[Download the Gerber and drill files (ZIP)](Gerbers.zip)
