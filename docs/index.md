@@ -18,9 +18,19 @@ I designed the whole leg and integrated the servo subsystem, including its compo
 
 ## Completed Subsystem
 
-![Assembled Joint 1 servo subsystem with the servo and printed Base](pic_subsystem.jpeg)
+![Complete Joint 1 servo subsystem assembly](pic_subsystem_complete.jpeg)
 
-*The completed Joint 1 servo subsystem for Team 102’s Modular Spider Leg.*
+![Detail view of the Joint 1 servo subsystem](pic_subsystem.jpeg)
+
+### Motion Demonstration
+
+The video below shows the assembled subsystem moving the joint.
+
+<video controls playsinline preload="metadata" style="width: 100%; max-width: 800px;">
+  <source src="subsystem_moving.mp4" type="video/mp4">
+</video>
+
+[Download the motion demonstration (MP4)](subsystem_moving.mp4)
 
 ## Subsystem Overview
 
