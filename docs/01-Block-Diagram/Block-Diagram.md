@@ -41,6 +41,6 @@ UART provides a connection between this subsystem and the main controller. The m
 
 ## Subsystem Block Diagram
 
-![Block diagram of the Spider Leg servo subsystem](AKBH_BLOCK_DIAGRAM.png)
+![Block diagram of the Spider Leg servo subsystem](AKB_BLOCK_DIAGRAM.png)
 
 *Figure 1. Subsystem architecture showing the PIC, servo, OLED, communication signals, manual test input, status LED, and power rails.*
