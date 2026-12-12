@@ -1,32 +1,38 @@
 ---
-title: Welcome
-tags:
-- tag1
-- tag2
+title: Home
 ---
-<center>
-<font size= "6">Akshan Bhelkar Project Datasheet</font><br>
-as part of<br>
-<font size= "8"> Project : Alpha {Spider Leg}</font><br>
-for<br>
-<font size= "5"> Team 102 </font><br>
 
-**Submission: October 2026**
-</center>
+# Spider Leg Joint 1 Servo Subsystem
 
-## Introduction
+**Individual Project Datasheet · RAS 304 · Team 102 · Fall 2026**
 
-* Hi Akshan this side, here you will get an idea of the purpose of this datasheet.
+## Project Summary
 
-### Project Summary
+This subsystem controls the first rotational joint of our modular spider leg. A PIC18F57Q43 receives joint angle commands over UART and generates a 50 Hz PWM signal to position a Hitec HS-485HB servo. The subsystem also includes a 2.42-inch I²C OLED for local display, a push button for manual testing, and an LED for visual indication.
 
-* Making subsystem of a spider leg.
+The PIC and display use the main 5 V supply. A separate 5 V rail powers the servo to help isolate its higher current demand from the controller and display.
 
+## My Contribution
 
-### My Contribution
+I designed the whole leg and integrated the servo subsystem, including its component selection, block diagram, schematic, PCB, bill of materials, and power budget. I also configured and programmed the PIC to receive UART angle commands, control the servo through PWM, and respond to the manual test button.
 
-* Display status position of servo leg and control it.
+## Subsystem Overview
 
-To review the details listed of the material used to construct the subsection, you can review it in the ["BOM"](https://akshan2.github.io/abhelkar_RAS304_F26/03-BOM/BOM/) section of the datasheet.
+| Function | Component or PIC connection |
+|---|---|
+| Controller | PIC18F57Q43 |
+| Servo control | Hitec HS-485HB; PWM output on RC2 |
+| UART angle input | UART1 RX on RF0 |
+| OLED communication | I²C: RB1 SCL and RB2 SDA |
+| Manual test button | SW1 on RF7 |
+| Status LED | D1 on RF4 |
+| Power | External 9 V input and separate 5 V logic and servo rails |
 
-For all the sections
+## Project Pages
+
+- [Block Diagram](01-Block-Diagram/Block-Diagram.md)
+- [Component Selection](02-Component-Selection/Component-Selection.md)
+- [Bill of Materials](03-BOM/BOM.md)
+- [Schematic](04-Schematic/schematic.md)
+- [PCB Design](05-PCB-Design/PCB-Design.md)
+- [Power Budget](05-Power-Budget/Power-Budget.md)
