@@ -789,13 +789,40 @@
   <h1>06 Power Budget</h1>
 
 <h2 id="overview">Overview</h2>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../pic1.png" data-desc-position="bottom"><img alt="budget1" src="../pic1.png"></a></p>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../pic2.png" data-desc-position="bottom"><img alt="budget2" src="../pic2.png"></a></p>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../pic3.png" data-desc-position="bottom"><img alt="budget3" src="../pic3.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../picA.png" data-desc-position="bottom"><img alt="budget1" src="../picA.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../picB.png" data-desc-position="bottom"><img alt="budget2" src="../picB.png"></a></p>
 <h2 id="conclusions">Conclusions</h2>
-<p>The HS-485HB worst case stall current is 1,200 mA. With a 25% safety margin, the servo rail requires 1,500 mA, equal to the assumed LM7805 maximum rating.                      </p>
+<p>The Spider Leg subsystem uses a <strong>9 V, 3 A DC power supply</strong> and two LM7805 regulators. One regulator powers the 5 V logic rail, and the other powers the 5 V servo rail.</p>
+<table>
+<thead>
+<tr>
+<th>Power budget item</th>
+<th style="text-align: right;">Estimated current with 25% design margin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 V logic rail</td>
+<td style="text-align: right;">276.25 mA</td>
+</tr>
+<tr>
+<td>5 V servo rail</td>
+<td style="text-align: right;">1,512.5 mA</td>
+</tr>
+<tr>
+<td>Combined draw from the 9 V supply</td>
+<td style="text-align: right;">Approximately 1.79 A</td>
+</tr>
+<tr>
+<td>Remaining capacity on the 9 V supply</td>
+<td style="text-align: right;">Approximately 1.21 A</td>
+</tr>
+</tbody>
+</table>
+<p>The input supply has enough current for the estimated load. The servo regulator is the limiting component. Its rail budget exceeds the nominal <strong>1,500 mA</strong> rating by <strong>12.5 mA</strong>. At the estimated stall load, the servo regulator could dissipate about <strong>4.84 W</strong>. The assembled board has no separate heat sink, so continuous operation at stall has not been verified.</p>
+<p>These figures are design estimates. The input current calculation excludes regulator ground current and startup transients.</p>
 <h2 id="resouces">Resouces</h2>
-<p>The power budget as a PDF download is available <a href="../Akshan_Bhelkar_Power_Budget.pdf"><em>here</em></a>, and a Microsoft Excel Sheet <a href="../Akshan_Bhelkar_Power_Budget.xlsx"><em>here</em></a>.</p>
+<p>The power budget as a PDF download is available <a href="../updated_power_budget.pdf"><em>here</em></a>, and a Microsoft Excel Sheet <a href="../Spider_Leg_Power_Budget.xlsx"><em>here</em></a>.</p>
 
 
 
