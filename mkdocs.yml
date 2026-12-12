@@ -12,6 +12,7 @@ nav:
   - 04 Schematic: 04-Schematic/schematic.md
   - 05 PCB Design: 05-PCB-Design/PCB-Design.md
   - 06 Power Budget: 05-Power-Budget/Power-Budget.md
+  - Hardware V2.0: Hardware-V2/index.md
   - Resources: Resources/index.md
   - Appendix: Appendix/index.md
 theme:
