@@ -16,6 +16,12 @@ The PIC and display use the main 5 V supply. A separate 5 V rail powers the serv
 
 I designed the whole leg and integrated the servo subsystem, including its component selection, block diagram, schematic, PCB, bill of materials, and power budget. I also configured and programmed the PIC to receive UART angle commands, control the servo through PWM, and respond to the manual test button.
 
+## Completed Subsystem
+
+![Assembled Joint 1 servo subsystem with the servo and printed Base](pic-subsystem.jpg)
+
+*The completed Joint 1 servo subsystem for Team 102’s Modular Spider Leg.*
+
 ## Subsystem Overview
 
 | Function | Component or PIC connection |
